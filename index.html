@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sober Latina</title>
+  <meta name="description" content="Recovery, but make it funny. Sober Latina — comedy, community, and cultura. Supported by The Lara Foundation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Recoleta not on Google Fonts — using Playfair Display as closest available warm rounded serif -->
+  <!-- Body: DM Sans | Display: closest warm personality serif available -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Recoleta via CDN -->
+  <style>
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('https://fonts.cdnfonts.com/s/17399/Recoleta-RegularDEMO.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('https://fonts.cdnfonts.com/s/17399/Recoleta-Bold.woff') format('woff');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+  </style>
+
+  <style>
+    /* ── PALETTE ── */
+    :root {
+      --navy:     #0D1F5C;
+      --navy-dk:  #08163F;
+      --navy-md:  #112470;
+      --gold:     #C9922A;
+      --gold-lt:  #E4AE4A;
+      --cream:    #F0E8D5;
+      --cream-dim:rgba(240,232,213,0.62);
+      --espresso: #1C0F0A;
+      --espresso-mid: #3D2A20;
+
+      /* Recoleta with DM Serif Display as fallback — both warm, rounded personality */
+      --ff-head: 'Recoleta', 'DM Serif Display', Georgia, serif;
+      --ff-body: 'DM Sans', system-ui, sans-serif;
+
+      --r: 16px;
+      --gutter: clamp(1.25rem, 5vw, 2.5rem);
+      --max: 700px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--ff-body);
+      font-weight: 400;
+      background: var(--navy-dk);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--navy-dk);
+      border-bottom: 1px solid rgba(240,232,213,0.07);
+      padding: 0 var(--gutter);
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--ff-head);
+      font-weight: 700; font-size: 1.2rem;
+      color: var(--cream); letter-spacing: 0.01em;
+    }
+    .nav-logo em { font-style: italic; color: var(--gold); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--gold); color: var(--espresso);
+      font-family: var(--ff-body);
+      font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      padding: 0 1.15rem; height: 40px;
+      border-radius: 100px;
+      transition: background 0.18s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--gold-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: clamp(4rem, 12vh, 6rem) var(--gutter) clamp(3.5rem, 9vh, 5rem);
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 520px; height: 320px;
+      background: radial-gradient(ellipse, rgba(201,146,42,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--navy-dk));
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: var(--ff-body);
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.6rem;
+      position: relative; z-index: 1;
+    }
+    .hero-kicker span {
+      display: inline-block; width: 18px; height: 1px;
+      background: var(--gold); opacity: 0.6;
+    }
+
+    .hero-title {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(3rem, 13vw, 5.8rem);
+      line-height: 1.05;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      max-width: 560px;
+      position: relative; z-index: 1;
+    }
+    /* "funny." in gold — the punchline gets the accent color */
+    .hero-title .punchline {
+      color: var(--gold);
+      display: inline-block;
+      position: relative;
+    }
+
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: clamp(1rem, 3.8vw, 1.1rem);
+      font-weight: 300; line-height: 1.7;
+      color: var(--cream-dim);
+      max-width: 380px;
+      position: relative; z-index: 1;
+    }
+
+    .hero-btns {
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column;
+      gap: 0.8rem; width: 100%; max-width: 340px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: flex; align-items: center; justify-content: center;
+      height: 54px; border-radius: 100px;
+      font-family: var(--ff-body);
+      font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: var(--gold); color: var(--espresso);
+    }
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      box-shadow: 0 8px 28px rgba(201,146,42,0.32);
+    }
+    .btn-cream {
+      border: 1.5px solid rgba(240,232,213,0.3);
+      color: var(--cream); background: transparent;
+    }
+    .btn-cream:hover {
+      border-color: var(--cream);
+      background: rgba(240,232,213,0.06);
+    }
+    .btn-espresso {
+      border: 1.5px solid rgba(28,15,10,0.22);
+      color: var(--espresso); background: transparent;
+    }
+    .btn-espresso:hover {
+      border-color: var(--espresso);
+      background: rgba(28,15,10,0.05);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy-dk);
+      display: flex; justify-content: center;
+    }
+    .stats-inner {
+      display: flex; width: 100%; max-width: var(--max);
+      border-top: 1px solid rgba(240,232,213,0.07);
+      border-bottom: 1px solid rgba(240,232,213,0.07);
+    }
+    .stat {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      padding: 1.4rem 0.5rem;
+      border-right: 1px solid rgba(240,232,213,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 6.5vw, 2.4rem);
+      color: var(--gold); line-height: 1;
+    }
+    .stat-l {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream-dim); margin-top: 0.3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--cream);
+      padding: clamp(3rem, 9vh, 5.5rem) var(--gutter);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .about-inner {
+      width: 100%; max-width: var(--max);
+      display: flex; flex-direction: column; gap: 1.75rem;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-body);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+    .ey-dark  { color: var(--espresso-mid); }
+    .ey-light { color: var(--cream-dim); }
+
+    .about-h {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 8vw, 3rem);
+      line-height: 1.12; color: var(--espresso);
+    }
+    /* Recoleta's natural warmth shines in this weight */
+    .about-h em { font-style: italic; color: var(--navy); }
+
+    .about-p {
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      line-height: 1.8; color: var(--espresso-mid);
+      font-weight: 300;
+    }
+    .about-p strong { color: var(--espresso); font-weight: 600; }
+    .about-p + .about-p { margin-top: 0.85rem; }
+
+    /* Quote — navy card inside cream section */
+    .quote-card {
+      background: var(--navy);
+      border-radius: var(--r);
+      padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .quote-bar {
+      width: 32px; height: 3px;
+      background: var(--gold); border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .quote-text {
+      font-family: var(--ff-head);
+      font-size: clamp(1.05rem, 4vw, 1.18rem);
+      line-height: 1.65; color: var(--cream);
+      /* Recoleta's personality really shows in longer italic-weight text */
+    }
+    .quote-attr {
+      margin-top: 1rem;
+      font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem;
+    }
+    .pillar {
+      background: var(--navy-dk);
+      border-radius: var(--r); padding: 1.2rem 1rem;
+      display: flex; flex-direction: column;
+    }
+    .pillar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .pillar-title {
+      font-family: var(--ff-head);
+      font-weight: 700; font-size: 0.98rem;
+      color: var(--cream); margin-bottom: 0.25rem;
+    }
+    .pillar-desc {
+      font-size: 0.76rem; line-height: 1.5;
+      color: var(--cream-dim);
+    }
+
+    /* ── DONATE ── */
+    .donate {
+      background: var(--navy-dk);
+      padding: clamp(3rem, 9vh, 5.5rem) var(--gutter);
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .donate::after {
+      content: '';
+      position: absolute; bottom: -80px; right: -80px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,146,42,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .donate-inner {
+      width: 100%; max-width: var(--max);
+      display: flex; flex-direction: column; gap: 1.75rem;
+      position: relative; z-index: 1;
+    }
+
+    .donate-h {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 9vw, 3.4rem);
+      line-height: 1.08; color: var(--cream);
+    }
+    .donate-h em { font-style: italic; color: var(--gold); }
+
+    .donate-p {
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      line-height: 1.8; color: var(--cream-dim); font-weight: 300;
+    }
+    .donate-p strong { color: var(--cream); font-weight: 600; }
+
+    /* Impact card — cream on dark */
+    .impact {
+      background: var(--cream);
+      border-radius: var(--r); padding: 1.75rem;
+    }
+    .impact-label {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--espresso-mid); margin-bottom: 1.25rem;
+    }
+    .impact-rows { display: flex; flex-direction: column; }
+    .impact-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(28,15,10,0.08);
+    }
+    .impact-row:first-child { padding-top: 0; }
+    .impact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .impact-amt {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: 1.3rem; color: var(--gold);
+      min-width: 3.75rem; line-height: 1.2;
+      /* Recoleta numbers have lovely personality */
+    }
+    .impact-desc {
+      font-size: 0.88rem; line-height: 1.6;
+      color: var(--espresso-mid); font-weight: 300;
+    }
+
+    .donate-btns { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .disclaimer {
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.25rem;
+      background: rgba(201,146,42,0.06);
+      border-radius: 0 var(--r) var(--r) 0;
+      font-size: 0.8rem; line-height: 1.7;
+      color: var(--cream-dim); font-weight: 300;
+    }
+    .disclaimer strong { color: var(--gold); font-weight: 600; }
+
+    /* ── FOUNDATION ── */
+    .foundation {
+      background: var(--navy);
+      border-top: 1px solid rgba(240,232,213,0.07);
+      padding: 2.75rem var(--gutter);
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 0.6rem;
+    }
+    .foundation-by {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .foundation-name {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 5vw, 1.7rem);
+      color: var(--gold);
+    }
+    .foundation-desc {
+      font-size: 0.88rem; line-height: 1.75;
+      color: var(--cream-dim); max-width: 380px;
+      font-weight: 300; margin-top: 0.25rem;
+    }
+
+    /* ── PARTNERSHIPS ── */
+    .partner {
+      background: var(--cream);
+      padding: clamp(3rem, 9vh, 5.5rem) var(--gutter);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .partner-inner {
+      width: 100%; max-width: var(--max);
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+    .partner-h {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.1; color: var(--espresso);
+    }
+    .partner-h em { font-style: italic; color: var(--navy); }
+    .partner-intro {
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      line-height: 1.8; color: var(--espresso-mid); font-weight: 300;
+    }
+    .partner-intro strong { color: var(--espresso); font-weight: 600; }
+    .partner-cards {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .partner-card {
+      background: var(--navy-dk);
+      border-radius: var(--r);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .partner-card-icon { font-size: 1.5rem; }
+    .partner-card-title {
+      font-family: var(--ff-head);
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--cream);
+    }
+    .partner-card-desc {
+      font-size: 0.88rem; line-height: 1.7;
+      color: var(--cream-dim); font-weight: 300;
+    }
+    .partner-card-tag {
+      display: inline-flex; align-items: center;
+      margin-top: 0.25rem;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .partner-cta {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+    .partner-note {
+      font-size: 0.78rem; line-height: 1.7;
+      color: var(--espresso-mid); font-weight: 300;
+      font-style: italic;
+    }
+    @media (min-width: 680px) {
+      .partner-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    /* ── LEGAL ── */
+    .legal-section {
+      background: var(--navy-dk);
+      border-top: 1px solid rgba(240,232,213,0.06);
+      padding: 2rem var(--gutter);
+      display: flex; justify-content: center;
+    }
+    .legal-inner {
+      width: 100%; max-width: var(--max);
+    }
+    .legal-text {
+      font-size: 0.525rem; line-height: 1.85;
+      color: rgba(240,232,213,0.28);
+      font-weight: 300;
+    }
+    .legal-text a { color: rgba(240,232,213,0.4); text-decoration: underline; }
+    .legal-text a:hover { color: var(--cream-dim); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dk);
+      border-top: 1px solid rgba(240,232,213,0.06);
+      padding: 2rem var(--gutter);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1rem; text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--ff-head);
+      font-weight: 700; font-size: 1.05rem; color: var(--cream);
+    }
+    .footer-logo em { font-style: italic; color: var(--gold); }
+    .footer-links {
+      display: flex; gap: 1.5rem; list-style: none;
+      flex-wrap: wrap; justify-content: center;
+      font-size: 0.8rem; color: var(--cream-dim);
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-legal {
+      font-size: 0.7rem; color: rgba(240,232,213,0.28);
+      line-height: 1.7; max-width: 440px; font-weight: 300;
+    }
+
+    /* ── REVEAL ── */
+    .r {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .r.on { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.07s; }
+    .d2 { transition-delay: 0.15s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.33s; }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 680px) {
+      .about-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.75rem 3rem;
+        align-items: start;
+      }
+      .span-2 { grid-column: 1 / -1; }
+      .donate-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.75rem 3rem;
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-logo">Sober <em>Latina</em></span>
+    <div style="display:flex;align-items:center;gap:1.25rem;">
+      <a href="#work-with-us" style="font-size:0.82rem;font-weight:500;color:rgba(240,232,213,0.55);letter-spacing:0.03em;white-space:nowrap;transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(240,232,213,0.55)'">Work With Us</a>
+      <a href="#donate" class="nav-cta">Donate ✦</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-kicker"><span></span>Recovery · Comedy · Community<span></span></p>
+    <h1 class="hero-title">
+      Recovery,<br>but make it<br><span class="punchline">funny.</span>
+    </h1>
+    <p class="hero-sub">A space where Latinas heal out loud — with honesty, humor, and each other.</p>
+    <div class="hero-btns">
+      <a href="#donate" class="btn btn-gold">Support Latina Baddies ✦</a>
+      <a href="#about" class="btn btn-cream">About Me</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat"><span class="stat-n">79</span><span class="stat-l">Posts</span></div>
+      <div class="stat"><span class="stat-n">1,171</span><span class="stat-l">Followers</span></div>
+      <div class="stat"><span class="stat-n">1,341</span><span class="stat-l">Following</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+
+      <div class="span-2 r">
+        <p class="eyebrow ey-dark"><span class="eyebrow-dot"></span>About Me</p>
+      </div>
+
+      <!-- Left col -->
+      <div>
+        <h2 class="about-h r d1">We don't do serious without a side of <em>funny.</em></h2>
+        <br>
+        <p class="about-p r d2">Sober Latina is a comedy and community platform built for Latinas in recovery. <strong>A space where your story is respected, your culture is celebrated, and your healing is taken seriously.</strong></p>
+        <br>
+        <p class="about-p r d2">All content is creative expression — equal parts honesty and humor — because laughter has always been part of how our community heals.</p>
+      </div>
+
+      <!-- Right col -->
+      <div class="r d2">
+        <div class="quote-card">
+          <div class="quote-bar"></div>
+          <p class="quote-text">"We show up for ourselves. We show up for each other. And sometimes we show up with a meme that says exactly what therapy couldn't."</p>
+          <p class="quote-attr">— Sober Latina</p>
+        </div>
+      </div>
+
+      <!-- Pillars full width -->
+      <div class="span-2 r d3">
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🌱</div>
+            <p class="pillar-title">Recover</p>
+            <p class="pillar-desc">Honest stories, no sugarcoating.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤣</div>
+            <p class="pillar-title">Laugh</p>
+            <p class="pillar-desc">Humor is medicine too.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🫂</div>
+            <p class="pillar-title">Connect</p>
+            <p class="pillar-desc">Community rooted in cultura.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IG CTA full width -->
+      <div class="span-2 r d4">
+        <a href="https://www.instagram.com/sober_latina" target="_blank" rel="noopener" class="btn btn-gold" style="max-width:340px;">
+          Follow on Instagram
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="donate" id="donate">
+    <div class="donate-inner">
+
+      <!-- Left -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <p class="eyebrow ey-light r"><span class="eyebrow-dot"></span>Support Latina Baddies</p>
+        <h2 class="donate-h r d1">Your generosity keeps this <em>alive.</em></h2>
+        <p class="donate-p r d2">Sober Latina and The Lara Foundation rely on community support to create content, build connections, and expand access to recovery resources for Latinas.<br><br><strong>When you give, you're investing in a woman's sobriety, her story, and her future.</strong></p>
+        <div class="donate-btns r d3">
+          <a href="#" class="btn btn-gold">💛 Donate via GoFundMe</a>
+          <a href="#" class="btn btn-cream">Send via Venmo / PayPal</a>
+        </div>
+        <div class="disclaimer r d4">
+          <strong>Tax Exemption Notice:</strong> Sober Latina operates under The Lara Foundation, a registered nonprofit. We are awaiting 501(c)(3) IRS approval. <strong>Donations are not tax-deductible at this time.</strong> We'll notify our community once status is granted.
+        </div>
+      </div>
+
+      <!-- Right — impact card -->
+      <div class="impact r d2">
+        <p class="impact-label">Where your money goes</p>
+        <div class="impact-rows">
+          <div class="impact-row">
+            <span class="impact-amt">$10</span>
+            <span class="impact-desc">Funds content that reaches Latinas who feel unseen in mainstream recovery spaces.</span>
+          </div>
+          <div class="impact-row">
+            <span class="impact-amt">$25</span>
+            <span class="impact-desc">Supports outreach programming for Latinas in early recovery.</span>
+          </div>
+          <div class="impact-row">
+            <span class="impact-amt">$50</span>
+            <span class="impact-desc">Develops bilingual resources for culturally relevant recovery support.</span>
+          </div>
+          <div class="impact-row">
+            <span class="impact-amt">$100+</span>
+            <span class="impact-desc">Sustains the platform and the community. Every dollar moves us forward.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PARTNERSHIPS -->
+  <section class="partner" id="work-with-us">
+    <div class="partner-inner">
+
+      <div class="r">
+        <p class="eyebrow ey-dark"><span class="eyebrow-dot"></span>Work With Us</p>
+      </div>
+
+      <h2 class="partner-h r d1">Let's build<br>something <em>meaningful.</em></h2>
+
+      <p class="partner-intro r d1">Sober Latina is more than a comedy account — it's a growing platform with a real, engaged community of Latinas in and around recovery. <strong>If your brand, organization, or mission aligns with ours, we want to hear from you.</strong></p>
+
+      <div class="partner-cards">
+
+        <div class="partner-card r d1">
+          <div class="partner-card-icon">✨</div>
+          <p class="partner-card-title">Brand Collaborations</p>
+          <p class="partner-card-desc">Looking for an authentic voice in the wellness, lifestyle, or Latina market? We partner with brands whose values align with community, recovery, and cultura — from product integrations to co-created content.</p>
+          <span class="partner-card-tag">Brands & Products</span>
+        </div>
+
+        <div class="partner-card r d2">
+          <div class="partner-card-icon">🎙️</div>
+          <p class="partner-card-title">Creator Collabs</p>
+          <p class="partner-card-desc">Fellow creators, comedians, and advocates — if your audience overlaps with ours and your message uplifts, let's make something together. Comedy reels, joint content, takeovers, and more.</p>
+          <span class="partner-card-tag">Influencers & Creators</span>
+        </div>
+
+        <div class="partner-card r d2">
+          <div class="partner-card-icon">🏥</div>
+          <p class="partner-card-title">Treatment Centers</p>
+          <p class="partner-card-desc">Is your facility culturally competent, Latina-affirming, and committed to equitable care? We're building a trusted network of treatment partners our community can be referred to with confidence.</p>
+          <span class="partner-card-tag">Clinical & Recovery Partners</span>
+        </div>
+
+        <div class="partner-card r d3">
+          <div class="partner-card-icon">🤝</div>
+          <p class="partner-card-title">Grant Network</p>
+          <p class="partner-card-desc">As The Lara Foundation grows its grant program, we're seeking treatment centers and community organizations that serve Latinx populations and share our commitment to accessible, culturally rooted recovery.</p>
+          <span class="partner-card-tag">Nonprofit & Grant Partners</span>
+        </div>
+
+      </div>
+
+      <div class="partner-cta r d3">
+        <a href="mailto:hello@soberlatinaofficial.com" class="btn btn-gold">Get in Touch ✦</a>
+        <p class="partner-note">All inquiries are reviewed personally. We only partner with people and organizations we genuinely believe in.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOUNDATION -->
+  <div class="foundation">
+    <p class="foundation-by">Supported by</p>
+    <p class="foundation-name">The Lara Foundation</p>
+    <p class="foundation-desc">A nonprofit dedicated to destigmatizing addiction and expanding culturally responsive recovery resources in the Latinx community.</p>
+  </div>
+
+  <!-- LEGAL -->
+  <div class="legal-section">
+    <div class="legal-inner">
+      <p class="legal-text">Sober Latina is a creative persona and entertainment platform. All content is creative expression and is not intended as medical, mental health, legal, or professional advice of any kind. If you or someone you know needs support, SAMHSA's free and confidential helpline is available 24/7 at <a href="tel:18006624357">1-800-662-4357</a>.</p>
+      <br>
+      <p class="legal-text">The views expressed here are solely those of the Sober Latina persona and do not reflect the views of any employer or professional organization.</p>
+      <br>
+      <p class="legal-text">The Lara Foundation is a registered nonprofit organization currently awaiting 501(c)(3) tax-exempt status from the IRS — donations are not tax-deductible at this time, and no goods or services are provided in exchange for contributions.</p>
+      <br>
+      <p class="legal-text">Sober Latina is a creative persona; the individual behind this platform chooses to remain private, and any unauthorized disclosure of her identity is not permitted.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Sober <em>Latina</em></span>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/sober_latina" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#work-with-us">Work With Us</a></li>
+      <li><a href="#donate">Donate</a></li>
+    </ul>
+    <p class="footer-legal">
+      © 2026 Sober Latina · Supported by The Lara Foundation · All content is creative expression.<br>
+      Donations are not currently tax-deductible pending 501(c)(3) IRS approval. · Not medical advice.
+    </p>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.r').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
